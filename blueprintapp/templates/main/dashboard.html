@@ -1,0 +1,13 @@
+<!--blueprintapp/templates/main/dashboard.html-->
+
+<!--LO QUE ES VISIBLE PARA EL USUARIO-->
+<!--por herencia hereda las plantillas de base-->
+{% extends "base.html" %}
+
+{% block title %} Dashboard {% endblock  %}
+
+{% block content %}
+<h1>Dashboard de administración</h1>
+
+    usuario : {{current_user.username}}
+{% endblock  %}

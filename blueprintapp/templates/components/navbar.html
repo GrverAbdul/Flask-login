@@ -1,0 +1,17 @@
+<!--blueprintapp/templates/components/navbar.html-->
+<!--BARRA DE NAVEGACION-->
+<nav>
+    <a href="{{url_for('main.index')}}">
+        Inicio
+    </a>
+    <!--lo que le aparecera si el usairo esta autenticado-->
+    {% if current_user.is_authenticated %}
+        <a href="{{url_for('main.dashboard')}}">Dashboard</a>
+        <a href="{{url_for('auth.logout')}}">Salir</a>
+    <!--lo que se mostrara si el usuario no esta autenticado-->
+    {% else %}
+        <a href="{{url_for('auth.login')}}">Login</a>
+        <a href="{{url_for('auth.register')}}">Registrarse</a>
+
+    {% endif %}
+</nav>

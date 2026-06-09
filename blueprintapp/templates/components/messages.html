@@ -1,0 +1,13 @@
+<!--blueprintapp/templates/components/messages.html-->
+
+{% with messages=get_flashed_messages(with_categories=true)%}
+    {% if messages %}
+        {% for category, message in  messages%}
+            <!--esto es para mostrar los mensajes en flash con su categoria para bootstrap-->
+            <div class="alert alert-{{category}}">
+                {{message}}
+
+            </div>
+            {%endfor%}
+    {% endif %}
+{% endwith %}

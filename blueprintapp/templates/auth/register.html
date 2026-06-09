@@ -1,0 +1,54 @@
+<!--blueprintapp/templates/auth/register.html-->
+<!--LO QUE ES VISIBLE PARA EL USUARIO-->
+<!--por herencia hereda las plantillas de base-->
+<!-- ===================================================== -->
+<!-- REGISTRO DE USUARIO -->
+<!-- Permite crear nuevos usuarios en el sistema -->
+<!-- IMPORTANTE: incluye email porque el backend lo requiere -->
+<!-- ===================================================== -->
+
+{% extends "base.html" %}
+
+<!-- Título de la pestaña -->
+{% block title %}Registro{% endblock %}
+
+{% block content %}
+
+<h2>Registro de usuario</h2>
+
+<!-- FORMULARIO DE REGISTRO -->
+<form method="POST">
+
+    <!-- ========================= -->
+    <!-- CAMPO: USUARIO -->
+    <!-- ========================= -->
+    <div class="mb-3">
+        <label>Usuario</label>
+        <input type="text" name="username" class="form-control" required>
+    </div>
+
+    <!-- ========================= -->
+    <!-- CAMPO: EMAIL (OBLIGATORIO) -->
+    <!-- Backend usa: request.form["email"] -->
+    <!-- ========================= -->
+    <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+
+    <!-- ========================= -->
+    <!-- CAMPO: CONTRASEÑA -->
+    <!-- ========================= -->
+    <div class="mb-3">
+        <label>Contraseña</label>
+        <input type="password" name="password" class="form-control" required>
+    </div>
+
+    <!-- BOTÓN REGISTRAR -->
+    <button type="submit" class="btn btn-success">
+        Registrarse
+    </button>
+
+</form>
+
+{% endblock %}

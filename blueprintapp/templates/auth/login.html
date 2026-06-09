@@ -1,0 +1,52 @@
+<!-- blueprintapp/templates/auth/login.html -->
+<!-- ===================================================== -->
+<!-- LOGIN DE USUARIO -->
+<!-- Permite iniciar sesión en el sistema TechBol -->
+<!-- Este formulario envía datos al backend Flask -->
+<!-- ===================================================== -->
+
+{% extends "base.html" %}
+
+<!-- Título de la pestaña del navegador -->
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<!-- Título visible en pantalla -->
+<h2>Inicio de sesión</h2>
+
+<!-- ========================= -->
+<!-- FORMULARIO DE LOGIN -->
+<!-- Método POST porque envía datos al servidor -->
+<!-- ========================= -->
+<form method="POST">
+
+    <!-- ========================= -->
+    <!-- CAMPO: USERNAME -->
+    <!-- Este valor se recibe en Flask como: request.form["username"] -->
+    <!-- ========================= -->
+    <div class="mb-3">
+        <label>Usuario</label>
+        <input type="text" name="username" class="form-control" required>
+    </div>
+
+    <!-- ========================= -->
+    <!-- CAMPO: PASSWORD -->
+    <!-- Este valor se recibe en Flask como: request.form["password"] -->
+    <!-- ========================= -->
+    <div class="mb-3">
+        <label>Contraseña</label>
+        <input type="password" name="password" class="form-control" required>
+    </div>
+
+    <!-- ========================= -->
+    <!-- BOTÓN ENVIAR -->
+    <!-- Envía el formulario al backend -->
+    <!-- ========================= -->
+    <button type="submit" class="btn btn-primary">
+        Ingresar
+    </button>
+
+</form>
+
+{% endblock %}
